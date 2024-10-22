@@ -308,6 +308,7 @@ public class Adventurer {
             System.out.println("Adventurer " + this.getId() + " defeated");
             return;
         }
+        equipment.addDurability(-1);
         switch (type) {
             case "normal": // 普通攻击
                 for (Adventurer defender : defenders) {
@@ -333,7 +334,7 @@ public class Adventurer {
             default:
                 break;
         }
-        equipment.addDurability(-1);
+        
         if (equipment.getDurability() == 0) {
             this.items.remove(equipment.getId());
         }
