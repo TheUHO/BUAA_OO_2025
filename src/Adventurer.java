@@ -308,17 +308,26 @@ public class Adventurer {
             System.out.println("Adventurer " + this.getId() + " defeated");
             return;
         }
-        equipment.addDurability(-1);
         switch (type) {
             case "normal": // 普通攻击
-                for (Adventurer defender : defenders) {
+                ArrayList<Integer> defenderIds = new ArrayList<>(); // 被攻击者id
+                for (int i = 0; i < defenders.size(); i++) {
+                    Adventurer defender = defenders.get(i);
                     int hitPoint = defender.getHitPoints(); // 被攻击者血量
                     equipment.fight(this, defender);
                     // 如果血量减半，接受援助
                     if (defender.getHitPoints() <= hitPoint) {
-                        defender.getSupport(); // 被攻击者接受支援
+                        defenderIds.add(i); // 添加被攻击者id
                     }
                     System.out.println(defender.getName() + " " + defender.getHitPoints());
+                }
+                equipment.addDurability(-1); // 装备耐久度减1
+                if (equipment.getDurability() == 0) {
+                    this.items.remove(equipment.getId());
+                }
+                for (Integer id : defenderIds) {
+                    Adventurer defender = defenders.get(id);
+                    defender.getSupport();
                 }
                 break;
             case "chain": // 递归攻击
@@ -329,14 +338,14 @@ public class Adventurer {
                     equipment.fight(this, defender);
                     totalDecHitPoints += hitPoint - defender.getHitPoints();
                 }
+                equipment.addDurability(-1); // 装备耐久度减1
+                if (equipment.getDurability() == 0) {
+                    this.items.remove(equipment.getId());
+                }
                 System.out.println(totalDecHitPoints); // 打印被攻击者
                 break;
             default:
                 break;
-        }
-        
-        if (equipment.getDurability() == 0) {
-            this.items.remove(equipment.getId());
         }
     }
 
