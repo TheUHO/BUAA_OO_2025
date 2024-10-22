@@ -353,14 +353,15 @@ public class Adventurer {
             Adventurer employee = hiredAdventurers.get(i);
             employee.support(this);
             Integer times = supportTimes.get(i);
-            times = times + 1;
-            if (times > 3) {
+            // 支援次数加1 并判断是否超过3次
+            supportTimes.set(i, times + 1);
+            if (supportTimes.get(i) > 3) {
                 employeeIds.add(i);
             }
         }
         for (Integer id : employeeIds) {
             hiredAdventurers.remove(hiredAdventurers.get(id)); // 移除被雇佣者
-            supportTimes.remove(id); // 移除支援次数
+            supportTimes.remove(supportTimes.get(id)); // 移除支援次数
         }
     }
 
