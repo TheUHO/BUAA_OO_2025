@@ -41,6 +41,26 @@ public class AdventurerTest {
         Adventurer adventurer = new Adventurer(30001, "hero");
         assertEquals(0, adventurer.getDef());
     }
+    
+    @Test
+    public void setDef() {
+        Adventurer adventurer = new Adventurer(30001, "hero");
+        adventurer.setDef(100);
+        assertEquals(100, adventurer.getDef());
+    }
+
+    @Test
+    public void getHiredAdventurers() {
+        Adventurer adventurer = new Adventurer(30001, "hero");
+        Adventurer adventurer2 = new Adventurer(30002, "hero2");
+        Adventurer adventurer3 = new Adventurer(30003, "hero3");
+        ArrayList<Adventurer> hiredAdventurers = new ArrayList<Adventurer>();
+        adventurer.employ(adventurer2);
+        adventurer.employ(adventurer3);
+        hiredAdventurers.add(adventurer2);
+        hiredAdventurers.add(adventurer3);
+        assertEquals(hiredAdventurers, adventurer.getHiredAdventurers());
+    }
 
     @Test
     public void getFragmentsArrayList() {
@@ -60,6 +80,20 @@ public class AdventurerTest {
         Item item = new Item(40001, "testItem1", 400);
         adventurer.addItem(item);
         //assertEquals(item, adventurer.getItems().get(40001));
+    }
+
+    @Test
+    public void getComprehensiveCE() {
+        Adventurer adventurer = new Adventurer(30001, "hero");
+        Equipment equipment = new Equipment(40002, "testEquipment2",300, "Sword", 400);
+        adventurer.addItem(equipment);
+        adventurer.takeItem(40002);
+        Adventurer adventurer2 = new Adventurer(30002, "hero2");
+        Adventurer adventurer3 = new Adventurer(30003, "hero3");
+        adventurer.employ(adventurer2);
+        adventurer.employ(adventurer3);
+        assertEquals(403, adventurer.getComprehensiveCE());
+
     }
 
     @Test
@@ -201,6 +235,7 @@ public class AdventurerTest {
         adventurer.addFragment(fragment5);
         AtkBottle bottle2 = new AtkBottle(30002, "testBottle2", 200, 500);
         adventurer.addItem(bottle2);
+        adventurer.useBottle(30002);
         adventurer.useFragment("fragment", 30002);
         Fragment fragment6 = new Fragment(40006, "fragment");
         adventurer.addFragment(fragment6);
@@ -237,9 +272,11 @@ public class AdventurerTest {
         Equipment equipment2 = new Equipment(40002, "testEquipment2", 100, "Axe", 100);
         attacker.addItem(equipment2);
         attacker.takeItem(40002);
-        Equipment equipment3 = new Equipment(40003, "testEquipment3", 100, "Blade", 100);
+        Equipment equipment3 = new Equipment(40003, "testEquipment3", 1, "Blade", 100);
         attacker.addItem(equipment3);
         attacker.takeItem(40003);
+        Equipment equipment4 = new Equipment(40004, "testEquipment4", 1, "Blade", 100);
+        attacker.addItem(equipment4);
         Adventurer defender = new Adventurer(30002, "defender");
         DefBottle bottle3 = new DefBottle(1, "testBottle3", 201, 10000);
         defender.addItem(bottle3);
@@ -265,5 +302,31 @@ public class AdventurerTest {
         attacker.fight("testEquipment3", adventurers, adventurers.get(0).getDef(), "normal");
         assertEquals(399, adventurers.get(0).getHitPoints());
         adventurers.remove(defender4);
+        Adventurer defender5 = new Adventurer(30006, "defender");
+        adventurers.add(defender5);
+        attacker.fight("testEquipment4", adventurers, adventurers.get(0).getDef(), "critical");
+    }
+
+    @Test
+    public void getSupport() {
+        Adventurer adventurer2 = new Adventurer(30002, "hero2");
+        Adventurer adventurer3 = new Adventurer(30003, "hero3");
+        Equipment equipment = new Equipment(40001, "testEquipment1", 100, "Sword", 100);
+        adventurer3.addItem(equipment);
+        adventurer3.takeItem(40001);
+        Equipment equipment2 = new Equipment(40002, "testEquipment2", 100, "Axe", 100);
+        adventurer2.addItem(equipment2);
+        adventurer2.takeItem(40002);
+        Equipment equipment3 = new Equipment(40003, "testEquipment3", 1, "Blade", 100);
+        Adventurer adventurer = new Adventurer(30001, "hero");
+        adventurer.addItem(equipment3);
+        adventurer.takeItem(40003);
+        adventurer.employ(adventurer2);
+        adventurer.employ(adventurer3);
+        adventurer.getSupport();
+        adventurer.getSupport();
+        adventurer.getSupport();
+        adventurer.getSupport();
+        assertEquals(0, adventurer.getHiredAdventurers().size());
     }
 }

@@ -47,7 +47,7 @@ public class Adventurer {
 
     public void setAtk(int atk) {
         this.atk = atk;
-    
+
     }
 
     public int getDef() {
@@ -156,7 +156,7 @@ public class Adventurer {
                 defBottle.printCapacity();
             }
         }
-        //System.out.print(item.getName() + " " + item.getId());// 输出
+        // System.out.print(item.getName() + " " + item.getId());// 输出
         items.remove(item.getId()); // 删除物品
         System.out.println();
     }
@@ -303,8 +303,8 @@ public class Adventurer {
             System.out.println("Adventurer " + this.getId() + " defeated");
             return;
         }
-        if ((long)(this.getAtk()) + (long)(equipment.getCombatEffectiveness()) 
-            <= (long)(defense)) {
+        if ((long) (this.getAtk()) + (long) (equipment.getCombatEffectiveness()) 
+            <= (long) (defense)) {
             System.out.println("Adventurer " + this.getId() + " defeated");
             return;
         }
@@ -331,7 +331,7 @@ public class Adventurer {
                 }
                 break;
             case "chain": // 递归攻击
-                //计算被攻击者失去的总体力值
+                // 计算被攻击者失去的总体力值
                 int totalDecHitPoints = 0;
                 for (Adventurer defender : defenders) {
                     int hitPoint = defender.getHitPoints(); // 被攻击者血量
@@ -354,10 +354,10 @@ public class Adventurer {
         hiredAdventurers.add(employee);
         supportTimes.add(0); // 初始化支援次数为0
     }
-    
+
     public void getSupport() {
         // 获得支援
-        ArrayList<Integer> employeeIds = new ArrayList<>(); //记录要删除的被雇佣者ID
+        ArrayList<Integer> employeeIds = new ArrayList<>(); // 记录要删除的被雇佣者ID
         for (int i = 0; i < hiredAdventurers.size(); i++) {
             Adventurer employee = hiredAdventurers.get(i);
             employee.support(this);
@@ -365,25 +365,36 @@ public class Adventurer {
             // 支援次数加1 并判断是否超过3次
             supportTimes.set(i, times + 1);
             if (supportTimes.get(i) > 3) {
-                employeeIds.add(i);
+                employeeIds.add(hiredAdventurers.get(i).getId());
             }
         }
-        for (Integer id : employeeIds) {
-            hiredAdventurers.remove(hiredAdventurers.get(id)); // 移除被雇佣者
-            supportTimes.remove(supportTimes.get(id)); // 移除支援次数
+        for (int i = 0; i < employeeIds.size(); i++) {
+            int employeeId = employeeIds.get(i);
+            Iterator<Adventurer> iterator = hiredAdventurers.iterator();
+            while (iterator.hasNext()) { // 删除被雇佣者
+                Adventurer employee = iterator.next();
+                if (employeeId == employee.getId()) {
+                    iterator.remove();
+                }
+            }
+            Iterator<Integer> iteratorSupport = supportTimes.iterator();
+            while (iteratorSupport.hasNext()) { // 删除被雇佣者
+                Integer times = iteratorSupport.next();
+                if (times > 3) {
+                    iteratorSupport.remove();
+                }
+            }
         }
     }
 
     public void support(Adventurer employer) {
         // 支援雇主
-        ArrayList<Integer> equipmentIds = new ArrayList<>(); //记录要删除的装备ID
+        ArrayList<Integer> equipmentIds = new ArrayList<>(); // 记录要删除的装备ID
         for (Item item : items.values()) {
             if (item instanceof Equipment) {
                 Equipment equipment = (Equipment) item;
                 if (equipment.getIsTaken() == true) {
-                    Equipment newEquipment = new Equipment(equipment.getId(), equipment.getName(),
-                            equipment.getDurability(), equipment.getType(), equipment.getCombatEffectiveness());
-                    employer.addItem(newEquipment);
+                    employer.addItem(equipment);
                     equipmentIds.add(equipment.getId());
                 }
             }
