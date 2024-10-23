@@ -381,7 +381,9 @@ public class Adventurer {
             if (item instanceof Equipment) {
                 Equipment equipment = (Equipment) item;
                 if (equipment.getIsTaken() == true) {
-                    employer.addItem(equipment);
+                    Equipment newEquipment = new Equipment(equipment.getId(), equipment.getName(),
+                            equipment.getDurability(), equipment.getType(), equipment.getCombatEffectiveness());
+                    employer.addItem(newEquipment);
                     equipmentIds.add(equipment.getId());
                 }
             }
