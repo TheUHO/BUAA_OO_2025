@@ -370,13 +370,14 @@ public class Adventurer {
         }
         for (int i = 0; i < employeeIds.size(); i++) {
             int employeeId = employeeIds.get(i);
-            Iterator<Adventurer> iterator = hiredAdventurers.iterator();
-            while (iterator.hasNext()) { // 删除被雇佣者
-                Adventurer employee = iterator.next();
-                if (employeeId == employee.getId()) {
-                    iterator.remove();
+            Adventurer employee = null;
+            for (Adventurer adventurer : hiredAdventurers) {
+                if (adventurer.getId() == employeeId) {
+                    employee = adventurer;
+                    break;
                 }
             }
+            hiredAdventurers.remove(employee); // 删除被雇佣者
             Iterator<Integer> iteratorSupport = supportTimes.iterator();
             while (iteratorSupport.hasNext()) { // 删除被雇佣者
                 Integer times = iteratorSupport.next();
