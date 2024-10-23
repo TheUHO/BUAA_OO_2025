@@ -366,6 +366,7 @@ public class Adventurer {
             supportTimes.set(i, times + 1);
             if (supportTimes.get(i) > 3) {
                 employeeIds.add(hiredAdventurers.get(i).getId());
+                supportTimes.set(i, 0); // 重置支援次数
             }
         }
         for (int i = 0; i < employeeIds.size(); i++) {
@@ -378,13 +379,6 @@ public class Adventurer {
                 }
             }
             hiredAdventurers.remove(employee); // 删除被雇佣者
-            Iterator<Integer> iteratorSupport = supportTimes.iterator();
-            while (iteratorSupport.hasNext()) { // 删除被雇佣者
-                Integer times = iteratorSupport.next();
-                if (times > 3) {
-                    iteratorSupport.remove();
-                }
-            }
         }
     }
 
@@ -395,7 +389,10 @@ public class Adventurer {
             if (item instanceof Equipment) {
                 Equipment equipment = (Equipment) item;
                 if (equipment.getIsTaken() == true) {
-                    employer.addItem(equipment);
+                    Equipment newEquipment = new Equipment(equipment.getId(),
+                        equipment.getName(), equipment.getDurability(),
+                            equipment.getType(), equipment.getCombatEffectiveness());
+                    employer.addItem(newEquipment);
                     equipmentIds.add(equipment.getId());
                 }
             }
