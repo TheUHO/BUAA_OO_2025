@@ -316,7 +316,7 @@ public class Adventurer {
                     int hitPoint = defender.getHitPoints(); // 被攻击者血量
                     equipment.fight(this, defender);
                     // 如果血量减半，接受援助
-                    if (defender.getHitPoints() <= hitPoint) {
+                    if (defender.getHitPoints() <= hitPoint / 2) { // ##### bug2: hitPoint 未除2
                         defenderIds.add(i); // 添加被攻击者id
                     }
                     System.out.println(defender.getName() + " " + defender.getHitPoints());
