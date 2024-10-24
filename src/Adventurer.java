@@ -366,7 +366,6 @@ public class Adventurer {
             supportTimes.set(i, times + 1);
             if (supportTimes.get(i) > 3) {
                 employeeIds.add(hiredAdventurers.get(i).getId());
-                supportTimes.set(i, 0); // 重置支援次数
             }
         }
         for (int i = 0; i < employeeIds.size(); i++) {
@@ -380,6 +379,13 @@ public class Adventurer {
             }
             hiredAdventurers.remove(employee); // 删除被雇佣者
         }
+        Iterator<Integer> iterator = supportTimes.iterator();
+        while (iterator.hasNext()) { // 删除支援次数超过3次的被雇佣者的支援次数
+            Integer times = iterator.next();
+            if (times > 3) {
+                iterator.remove();
+            }
+        }        
     }
 
     public void support(Adventurer employer) {
